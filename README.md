@@ -44,7 +44,7 @@
 [![](https://jitpack.io/v/g19980115/smart-show.svg)](https://jitpack.io/#g19980115/smart-show)
 
 <pre><code>
-implementation "com.github.g19980115:smart-toast:4.2.6"
+implementation "com.github.g19980115.smart-show:smart-toast:4.2.6"
 </code></pre>
 
 ### API
