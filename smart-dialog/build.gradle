@@ -41,22 +41,20 @@ dependencies {
     api "androidx.appcompat:appcompat:${dependencyLibVersion.appcompat}"
     api "io.github.vincent-series:common:${dependencyLibVersion.common_lib}"
 }
-/*afterEvaluate {
+// 发布坐标由 rootProject.ext 统一给出：com.github.g19980115:smart-dialog:<version>
+afterEvaluate {
     publishing {
-        def stagingVersion = "4.1.4"
-        def snapshotsVersion = "4.0.8-1.0.7-SNAPSHOT"
-        def uploadVersion = stagingVersion
         publications {
             maven(MavenPublication) {
                 from components.release
-                groupId = 'io.github.vincent-series'
+                groupId = rootProject.ext.publishGroupId
                 artifactId = 'smart-dialog'
-                version = uploadVersion
+                version = rootProject.ext.publishVersion
 
                 pom {
                     name = 'smart-dialog'
                     description = 'robust dialog lib developed by zhiqiang.zhu.'
-                    url = 'https://github.com/vincent-series/smart-show'
+                    url = 'https://github.com/g19980115/smart-show'
 
                     licenses {
                         license {
@@ -73,36 +71,20 @@ dependencies {
                         }
                     }
                     scm {
-                        connection = 'scm:git:https://github.com/vincent-series/smart-show.git'
-                        developerConnection = 'scm:git:https://github.com/vincent-series/smart-show.git'
-                        url = 'https://github.com/vincent-series/smart-show'
+                        connection = 'scm:git:https://github.com/g19980115/smart-show.git'
+                        developerConnection = 'scm:git:https://github.com/g19980115/smart-show.git'
+                        url = 'https://github.com/g19980115/smart-show'
                     }
                 }
 
                 artifact generateSourcesJar
             }
         }
-
-        repositories {
-            maven {
-                url = uploadVersion == stagingVersion ?
-                        'https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/'
-                        : 'https://s01.oss.sonatype.org/content/repositories/snapshots/'
-                credentials {
-                    username repo_user_name
-                    password repo_password
-                }
-            }
-        }
-
-        signing {
-            sign publishing.publications.maven
-        }
     }
-}*/
+}
 
 task generateSourcesJar(type: Jar) {
     group = 'jar'
     archiveClassifier.set("sources")
-    from("src/main/java")
+    from("src/main/java", "src/main/kotlin")
 }

@@ -4,3 +4,21 @@ plugins {
     id 'com.android.library' version '8.0.2' apply false
     id 'org.jetbrains.kotlin.android' version '1.7.20' apply false
 }
+
+// ---------------- JitPack 发布坐标 ----------------
+// JitPack 构建时会注入 -Pgroup=com.github.<owner> -Pversion=<tag>，本地构建走下面的默认值。
+// 注意：Gradle 里 project.version 的默认值是字符串 "unspecified"（不是 null），
+// 必须单独判掉，否则发布的坐标会变成 <rootProject.name>:<module>:unspecified，
+// JitPack 就会报 "No build artifacts found"。
+def jitpackGroup = project.findProperty('group')
+def jitpackVersion = project.findProperty('version')
+
+ext.publishGroupId = (jitpackGroup == null || jitpackGroup.toString().trim().isEmpty())
+        ? 'com.github.g19980115'
+        : jitpackGroup.toString()
+
+ext.publishVersion = (jitpackVersion == null
+        || jitpackVersion.toString().trim().isEmpty()
+        || jitpackVersion.toString() == 'unspecified')
+        ? '4.2.5'
+        : jitpackVersion.toString()
