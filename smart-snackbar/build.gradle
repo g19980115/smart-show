@@ -31,9 +31,13 @@ android {
 
 dependencies {
     compileOnly "androidx.core:core-ktx:${dependencyLibVersion.core_ktx}"
-    compileOnly "androidx.appcompat:appcompat:${dependencyLibVersion.appcompat}"
+    // 布局里引用了 ThemeOverlay.AppCompat.Dark、?attr/colorAccent、?attr/borderlessButtonStyle，
+    // compileOnly 的 aar 资源不参与 AAPT2 链接，必须改成 api
+    api "androidx.appcompat:appcompat:${dependencyLibVersion.appcompat}"
     api "io.github.vincent-series:common:${dependencyLibVersion.common_lib}"
-    compileOnly 'com.google.android.material:material:1.5.0'
+    // 布局里引用了 Widget.Design.Snackbar、TextAppearance.Design.Snackbar.Message、
+    // ?attr/snackbarStyle / snackbarTextViewStyle / snackbarButtonStyle，同理必须 api
+    api "com.google.android.material:material:${dependencyLibVersion.material}"
 }
 /*afterEvaluate {
     publishing {
