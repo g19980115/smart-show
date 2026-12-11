@@ -21,7 +21,7 @@ internal class SystemWindowToast(
             handler.removeCallbacksAndMessages(null)
             val lp = WindowManager.LayoutParams().apply {
                 flags =
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE /*or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE*/ or WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
                 windowAnimations = android.R.style.Animation_Toast
                 gravity = config().location.gravity
                 x = config().location.xOffset
