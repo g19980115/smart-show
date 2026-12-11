@@ -35,7 +35,9 @@ android {
 
 dependencies {
     compileOnly "androidx.core:core-ktx:${dependencyLibVersion.core_ktx}"
-    compileOnly "androidx.appcompat:appcompat:${dependencyLibVersion.appcompat}"
+    // 必须用 api：compileOnly 的 aar 资源不会参与 AAPT2 链接，
+    // 会导致 verifyReleaseResources 找不到 Theme.AppCompat.Light.NoActionBar
+    api "androidx.appcompat:appcompat:${dependencyLibVersion.appcompat}"
     api "io.github.vincent-series:common:${dependencyLibVersion.common_lib}"
 }
 
